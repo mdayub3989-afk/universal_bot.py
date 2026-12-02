@@ -1,0 +1,25 @@
+name: Universal Brand Catcher
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 8 * * *'    # Part 1: 1:55 PM IST (08:25 UTC) start
+    - cron: '30 12 * * *'   # Part 2: 6:00 PM IST (12:30 UTC) seamless continuation
+
+jobs:
+  run-catcher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Start Catcher (2PM-10PM IST)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CLOUD_FB_URL: ${{ secrets.CLOUD_FB_URL }}
+          GITHUB_ENV_FLAG: "1"
+        run: python universal_bot.py
+        
