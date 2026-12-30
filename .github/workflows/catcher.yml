@@ -1,4 +1,4 @@
-name: Universal Brand Catcher
+name: Universal Brand Cattttt
 on:
   workflow_dispatch:
   schedule:
@@ -21,5 +21,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CLOUD_FB_URL: ${{ secrets.CLOUD_FB_URL }}
           GITHUB_ENV_FLAG: "1"
-        run: python universal_bot.py
+        run: habuild_yoga_bot.py
         
